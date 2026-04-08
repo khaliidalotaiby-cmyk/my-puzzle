@@ -1,39 +1,56 @@
 <!DOCTYPE html>
-<html>
+<html lang="ar">
 <head>
-    <title>The Trial</title>
+    <meta charset="UTF-8">
+    <title>التجربة</title>
     <style>
         body { background: black; color: #00ff00; font-family: monospace; text-align: center; padding-top: 50px; }
         img { border: 2px solid #00ff00; margin: 20px; max-width: 80%; }
-        input { padding: 10px; background: #111; color: #00ff00; border: 1px solid #00ff00; width: 250px; }
+        input { padding: 10px; background: #111; color: #00ff00; border: 1px solid #00ff00; width: 250px; text-align: center; }
         button { padding: 10px; background: #00ff00; color: black; cursor: pointer; border: none; font-weight: bold; }
-        #result { margin-top: 30px; font-size: 1.5em; color: #fff; text-shadow: 0 0 10px #00ff00; padding: 20px; }
+        #result { 
+            margin-top: 40px; 
+            font-size: 1.8em; 
+            color: #ffffff; 
+            text-shadow: 0 0 15px #00ff00; 
+            display: none; 
+            padding: 20px;
+            line-height: 1.6;
+        }
+        h1 { font-size: 2.5em; letter-spacing: 2px; }
     </style>
 </head>
 <body>
+
     <h1>فكك الشفرة</h1>
-    <img src="pigpen.png" alt="Ciphered Symbols">
-    <br>
-    
-    <div id="game-container">
-        <input type="text" id="guess" placeholder="Enter solution...">
-        <button onclick="check()">SUBMIT</button>
+    <h3>أثبت جدارتك</h3>
+
+    <div id="game-content">
+        <img src="pigpen.png" alt="Ciphered Symbols">
+        <br>
+        <input type="text" id="guess" placeholder="أدخل الحل هنا...">
+        <button onclick="check()">إرسال</button>
     </div>
 
     <div id="result"></div>
 
     <script>
         function check() {
+            // Converts input to lowercase to match "apotheosis"
             var val = document.getElementById('guess').value.trim().toLowerCase();
-            var display = document.getElementById('result');
+            var resultDiv = document.getElementById('result');
+            var contentDiv = document.getElementById('game-content');
             
-            // Checking if the answer is "apotheosis"
             if (val === "apotheosis") {
-                // Hides the input and shows the secret message
-                document.getElementById('game-container').style.display = "none";
-                display.innerHTML = "ACCESS GRANTED:<br><br>Monkey TxsstmeerNp oewtss eebh  ume datpebahto  ar oeiiu hh";
+                // Hide the game and show the secret message
+                contentDiv.style.display = "none";
+                document.querySelector('h1').innerText = "تم الوصول";
+                document.querySelector('h3').style.display = "none";
+                
+                resultDiv.style.display = "block";
+                resultDiv.innerHTML = "monkey thy kyxt ypisndy is abnut thy oap whyry thy bus rnaos";
             } else {
-                alert("ACCESS DENIED");
+                alert("تم رفض الدخول");
                 document.getElementById('guess').value = "";
             }
         }
