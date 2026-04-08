@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>The Trial</title>
+    <style>
+        body { background: black; color: #00ff00; font-family: monospace; text-align: center; padding-top: 50px; }
+        img { border: 2px solid #00ff00; margin: 20px; max-width: 80%; }
+        input { padding: 10px; background: #111; color: #00ff00; border: 1px solid #00ff00; }
+        button { padding: 10px; background: #00ff00; color: black; cursor: pointer; border: none; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h1>DECODE THE SYMBOLS</h1>
+    <img src="pigpen.png" alt="Ciphered Symbols">
+    <br>
+    <input type="text" id="guess" placeholder="Enter solution...">
+    <button onclick="check()">SUBMIT</button>
+
+    <script>
+        function check() {
+            var val = document.getElementById('guess').value.toLowerCase();
+            if (val === "treasure") { // Change "treasure" to your Pigpen word
+                window.location.href = "secret.html";
+            } else {
+                alert("ACCESS DENIED");
+            }
+        }
+    </script>
+</body>
+</html>
