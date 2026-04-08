@@ -5,24 +5,36 @@
     <style>
         body { background: black; color: #00ff00; font-family: monospace; text-align: center; padding-top: 50px; }
         img { border: 2px solid #00ff00; margin: 20px; max-width: 80%; }
-        input { padding: 10px; background: #111; color: #00ff00; border: 1px solid #00ff00; }
+        input { padding: 10px; background: #111; color: #00ff00; border: 1px solid #00ff00; width: 250px; }
         button { padding: 10px; background: #00ff00; color: black; cursor: pointer; border: none; font-weight: bold; }
+        #result { margin-top: 30px; font-size: 1.5em; color: #fff; text-shadow: 0 0 10px #00ff00; padding: 20px; }
     </style>
 </head>
 <body>
-    <h1>DECODE THE SYMBOLS</h1>
+    <h1>فكك الشفرة</h1>
     <img src="pigpen.png" alt="Ciphered Symbols">
     <br>
-    <input type="text" id="guess" placeholder="Enter solution...">
-    <button onclick="check()">SUBMIT</button>
+    
+    <div id="game-container">
+        <input type="text" id="guess" placeholder="Enter solution...">
+        <button onclick="check()">SUBMIT</button>
+    </div>
+
+    <div id="result"></div>
 
     <script>
         function check() {
-            var val = document.getElementById('guess').value.toLowerCase();
-            if (val === "treasure") { // Change "treasure" to your Pigpen word
-                window.location.href = "secret.html";
+            var val = document.getElementById('guess').value.trim().toLowerCase();
+            var display = document.getElementById('result');
+            
+            // Checking if the answer is "apotheosis"
+            if (val === "apotheosis") {
+                // Hides the input and shows the secret message
+                document.getElementById('game-container').style.display = "none";
+                display.innerHTML = "ACCESS GRANTED:<br><br>Monkey TxsstmeerNp oewtss eebh  ume datpebahto  ar oeiiu hh";
             } else {
                 alert("ACCESS DENIED");
+                document.getElementById('guess').value = "";
             }
         }
     </script>
